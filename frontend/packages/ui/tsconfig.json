@@ -1,0 +1,4 @@
+{
+  "extends": "@kushwaha/config/tsconfig.nextjs.json",
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

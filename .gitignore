@@ -1,0 +1,38 @@
+# Node
+node_modules/
+.pnpm-store/
+.next/
+out/
+dist/
+*.tsbuildinfo
+.eslintcache
+coverage/
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Java
+target/
+*.class
+.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+# Rust
+rust/target/
+**/target/
+Cargo.lock.bak
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs and local artefacts
+*.log
+logs/
+tmp/
+.playwright/
+test-results/

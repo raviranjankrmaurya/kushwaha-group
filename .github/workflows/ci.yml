@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (Java 21)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Test
+        working-directory: backend/spring-api
+        run: mvn -B verify
+
+  frontend:
+    name: Frontend (Node 20)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build
+        run: npm run build --workspaces --if-present
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+  rust:
+    name: Rust
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - name: Format
+        working-directory: rust
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        working-directory: rust
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        working-directory: rust
+        run: cargo test --workspace
+
+  migrations:
+    name: Migrations (PostgreSQL 16)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: kushwaha
+          POSTGRES_USER: kushwaha
+          POSTGRES_PASSWORD: kushwaha
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kushwaha"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Migrate and validate
+        working-directory: backend/spring-api
+        env:
+          FLYWAY_URL: jdbc:postgresql://localhost:5432/kushwaha
+          FLYWAY_USER: kushwaha
+          FLYWAY_PASSWORD: kushwaha
+        run: |
+          mvn -B -q flyway:migrate -Dflyway.url="$FLYWAY_URL" \
+              -Dflyway.user="$FLYWAY_USER" -Dflyway.password="$FLYWAY_PASSWORD"
+          mvn -B -q flyway:validate -Dflyway.url="$FLYWAY_URL" \
+              -Dflyway.user="$FLYWAY_USER" -Dflyway.password="$FLYWAY_PASSWORD"
+      - name: Apply read models
+        run: psql "postgres://kushwaha:kushwaha@localhost:5432/kushwaha" -v ON_ERROR_STOP=1 -f database/views/001_read_models.sql

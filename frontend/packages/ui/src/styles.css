@@ -1,0 +1,17 @@
+/*
+ * Shared design tokens for the KUSHWAHA GROUP platform.
+ * Imported after `@import "tailwindcss";` by each app's globals.css.
+ */
+@theme {
+  --color-brand-50: oklch(0.97 0.02 155);
+  --color-brand-100: oklch(0.94 0.04 155);
+  --color-brand-500: oklch(0.62 0.13 155);
+  --color-brand-600: oklch(0.54 0.12 155);
+  --color-brand-700: oklch(0.45 0.1 155);
+  --color-brand-900: oklch(0.28 0.06 155);
+  --color-earth-50: oklch(0.97 0.01 80);
+  --color-earth-200: oklch(0.9 0.02 80);
+  --color-earth-700: oklch(0.45 0.05 60);
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  --radius-xl: 0.9rem;
+}

@@ -1,0 +1,17 @@
+# Unit and slice tests must not need PostgreSQL. Flyway and JPA are switched off;
+# integration tests opt back in with @Tag("integration") and a real database.
+spring:
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        boot:
+          allow_jdbc_metadata_access: false
+app:
+  security:
+    jwt-secret: dGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQtMTIzNA==
+    access-token-ttl: PT15M
+    refresh-token-ttl: P7D

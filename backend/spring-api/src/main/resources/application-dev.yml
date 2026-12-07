@@ -1,0 +1,4 @@
+logging:
+  level:
+    com.kushwaha.api: DEBUG
+    org.hibernate.SQL: INFO

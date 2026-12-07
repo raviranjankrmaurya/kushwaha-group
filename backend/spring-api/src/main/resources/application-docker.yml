@@ -1,0 +1,6 @@
+logging:
+  level:
+    com.kushwaha.api: INFO
+app:
+  security:
+    cookie-secure: ${COOKIE_SECURE:false}

@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "../../../../packages/ui/src/styles.css";
+
+@source "../../../../packages/ui/src";
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-stone-100 text-stone-900 antialiased;
+    font-family: var(--font-sans);
+  }
+}

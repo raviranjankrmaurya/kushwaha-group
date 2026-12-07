@@ -1,0 +1,25 @@
+{
+  "name": "kushwaha-group",
+  "private": true,
+  "version": "0.1.0",
+  "description": "KUSHWAHA GROUP business management platform",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=website --workspace=admin",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "api:build": "cd backend/spring-api && mvn -B -q verify",
+    "api:dev": "cd backend/spring-api && mvn spring-boot:run",
+    "rust:test": "cd rust && cargo test --workspace"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  },
+  "workspaces": [
+    "frontend/apps/*",
+    "frontend/packages/*"
+  ]
+}
