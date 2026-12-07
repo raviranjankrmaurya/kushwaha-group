@@ -22,11 +22,11 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-stone-50/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href={`/${locale}`} className="flex flex-col leading-tight">
-          <span className="text-sm font-bold tracking-[0.18em] text-emerald-900">
+        <Link href={`/${locale}`} className="flex shrink-0 flex-col leading-tight">
+          <span className="whitespace-nowrap text-sm font-bold tracking-[0.16em] text-emerald-900">
             KUSHWAHA GROUP
           </span>
-          <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-stone-500">
+          <span className="whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.14em] text-stone-500">
             Agriculture • Machinery • Engineering
           </span>
         </Link>
@@ -49,7 +49,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </div>
           <Link
             href={`/${locale}/book`}
-            className="hidden rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 sm:inline-block"
+            className="hidden whitespace-nowrap rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 sm:inline-block"
           >
             {dict.nav.book}
           </Link>
