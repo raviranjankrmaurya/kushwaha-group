@@ -51,7 +51,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         ))}
         <div className="grid gap-1 px-5 py-4 sm:grid-cols-3">
           <dt className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-            {dict.contact.address}
+            {dict.hero.eyebrow}
           </dt>
           <dd className="text-sm text-stone-800 sm:col-span-2">{site.location}</dd>
         </div>
