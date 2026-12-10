@@ -100,24 +100,26 @@ pub fn import_machines(text: &str) -> ImportOutcome<MachineImportRow> {
     let mut rejected = Vec::new();
     let mut total_lines = 0usize;
 
-    for (index, row) in rows.iter().enumerate() {
-        if index == 0 {
-            let header_ok = row
-                .values
-                .iter()
-                .map(|v| v.trim().to_ascii_lowercase())
-                .eq(MACHINE_HEADER.iter().map(|h| h.to_string()));
-            if !header_ok {
-                rejected.push(ImportError {
-                    line: row.line,
-                    column: "header".into(),
-                    reason: format!("expected header {}", MACHINE_HEADER.join(",")),
-                });
-                continue;
-            }
-            continue;
-        }
+    // A wrong header means the columns may not mean what this importer assumes, so the
+    // whole file is refused instead of importing rows read in the wrong order.
+    let Some(header) = rows.first() else {
+        return ImportOutcome { accepted, rejected, total_lines };
+    };
+    let header_ok = header
+        .values
+        .iter()
+        .map(|v| v.trim().to_ascii_lowercase())
+        .eq(MACHINE_HEADER.iter().map(|h| h.to_string()));
+    if !header_ok {
+        rejected.push(ImportError {
+            line: header.line,
+            column: "header".into(),
+            reason: format!("expected header {}", MACHINE_HEADER.join(",")),
+        });
+        return ImportOutcome { accepted, rejected, total_lines };
+    }
 
+    for row in rows.iter().skip(1) {
         total_lines += 1;
         let get = |i: usize| row.values.get(i).map(|v| v.trim()).unwrap_or("");
 
