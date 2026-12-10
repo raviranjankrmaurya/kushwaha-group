@@ -20,6 +20,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: Se
   scheduling engines with unit tests.
 - Docker Compose development stack, GitHub Actions CI, backup and monitoring notes.
 
+### Fixed
+- Analytics service did not compile (`Datelike` not imported).
+- Machinery import accepted rows under a mismatched header instead of refusing the file.
+- Inventory valued a lot per kilogram instead of per tonne (1000× overstatement).
+- Two report tests asserted output the renderer correctly never produces.
+- Unused struct broke the build under `-D warnings`.
+- Managed-host database URLs (`postgres://…`) are now accepted and gain `sslmode=require`.
+
 ### Known gaps
 - Full CMS editing UI, ERP modules (farming, warehouse, workshop, finance) and the
   AI assistant are not implemented. See `docs/PROJECT_STATUS.md`.

@@ -1,15 +1,15 @@
 # Known issues
 
-## Verification gaps (highest priority)
+## Verification gaps
 
-1. **Migrations have never run against PostgreSQL.** They parse, and the constraints are
-   reviewed by hand, but no server was reachable during the build. First task: start the
-   stack and run `mvn spring-boot:run`. A `CHECK` typo or an index on a missing column
-   would surface immediately.
-2. **Rust has never been compiled.** Expect a handful of small fixes (an unused import, a
-   trait bound on `sqlx::query_as` tuple mapping). The logic and tests are written.
-3. **The API has never booted**, so bean wiring is unproven. The most likely first error
-   is a JPA mapping mismatch — which `ddl-auto: none` deliberately hides rather than fails.
+1. **The API has never booted.** CI migrates the schema against PostgreSQL 16 and the unit
+   tests pass, but nothing has started the application, so bean wiring and the JPA mappings
+   are still unproven. `ddl-auto: none` deliberately hides mapping drift instead of failing.
+   First task: `docker compose up -d postgres && mvn spring-boot:run`.
+2. **The admin dashboard has never rendered real data.** It needs the running API.
+3. **`cargo fmt` has not been run.** The tree compiles, passes clippy and 39 tests, but the
+   formatting check is non-blocking in CI until someone runs `cargo fmt --all`.
+4. **Docker images have not been built** (no Docker in the environment that wrote them).
 
 ## Functional gaps
 
