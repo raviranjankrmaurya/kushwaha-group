@@ -32,16 +32,6 @@ struct Health {
 }
 
 #[derive(Serialize)]
-struct MachineRow {
-    machine_id: String,
-    machine_name: String,
-    available_days: i64,
-    worked_days: i64,
-    maintenance_days: i64,
-    revenue_paise: i64,
-}
-
-#[derive(Serialize)]
 struct MachineUtilisationDto {
     machine_id: String,
     machine_name: String,
