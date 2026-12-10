@@ -77,7 +77,7 @@ pub fn next_free_start(machine_jobs: &[JobWindow], from: NaiveDate, days: i64) -
         if find_conflicts(&probe, machine_jobs).is_empty() {
             return candidate;
         }
-        candidate = candidate + chrono::Duration::days(1);
+        candidate += chrono::Duration::days(1);
     }
 }
 

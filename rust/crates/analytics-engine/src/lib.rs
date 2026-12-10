@@ -70,7 +70,7 @@ pub fn build_utilisation(periods: &[MachinePeriod]) -> UtilisationReport {
         });
     }
 
-    machines.sort_by(|a, b| b.utilisation_basis_points.cmp(&a.utilisation_basis_points));
+    machines.sort_by_key(|machine| std::cmp::Reverse(machine.utilisation_basis_points));
 
     let fleet = if total_available == 0 {
         0
