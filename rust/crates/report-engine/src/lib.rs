@@ -130,7 +130,8 @@ mod tests {
     #[test]
     fn money_cells_drop_trailing_paise() {
         assert_eq!(money_cell(Money::from_rupees(1_50_000)), "₹1,50,000");
-        assert_eq!(money_cell(Money::from_paise(150_075)), "₹1500.75");
+        // grouping applies to the rupee part: 1500 → 1,500
+        assert_eq!(money_cell(Money::from_paise(150_075)), "₹1,500.75");
     }
 
     #[test]
@@ -149,7 +150,8 @@ mod tests {
         let csv = report.to_csv().unwrap();
         let lines: Vec<&str> = csv.lines().collect();
         assert_eq!(lines[0], "Machine,Rate");
-        assert_eq!(lines[1], "\"JCB, big\",₹1,200");
+        // both fields contain a comma, so both are quoted (RFC 4180)
+        assert_eq!(lines[1], "\"JCB, big\",\"₹1,200\"");
         assert_eq!(lines[2], "Tractor,₹900");
     }
 
