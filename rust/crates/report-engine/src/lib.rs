@@ -129,7 +129,7 @@ mod tests {
 
     #[test]
     fn money_cells_drop_trailing_paise() {
-        assert_eq!(money_cell(Money::from_rupees(1_50_000)), "₹1,50,000");
+        assert_eq!(money_cell(Money::from_rupees(150_000)), "₹1,50,000");
         // grouping applies to the rupee part: 1500 → 1,500
         assert_eq!(money_cell(Money::from_paise(150_075)), "₹1,500.75");
     }

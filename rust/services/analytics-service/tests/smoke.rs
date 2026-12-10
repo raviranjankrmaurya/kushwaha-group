@@ -12,7 +12,7 @@ fn a_division_report_can_be_built_end_to_end() {
             id: "t1".into(),
             division: Division::Machinery,
             is_revenue: true,
-            amount: Money::from_rupees(1_50_000),
+            amount: Money::from_rupees(150_000),
             internal_counterpart: None,
             category: "rental".into(),
         },
