@@ -1,5 +1,8 @@
 # Deployment
 
+> Deploying to Render + Vercel? Follow `docs/DEPLOY_RENDER_VERCEL.md` instead — it has the
+> exact environment variables for both hosts.
+
 ## Environments
 
 | Environment | Database | API | Frontends |

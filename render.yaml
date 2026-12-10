@@ -1,0 +1,50 @@
+# Render Blueprint — the API and its database.
+# Apply with: Render Dashboard → New → Blueprint → pick this repository.
+# The two Next.js apps deploy to Vercel, not here (see docs/DEPLOY_RENDER_VERCEL.md).
+databases:
+  - name: kushwaha-db
+    databaseName: kushwaha
+    user: kushwaha
+    # basic-256mb is the smallest paid plan. "free" exists but Render deletes a free
+    # PostgreSQL instance 30 days after creation — never use it for real business data.
+    plan: basic-256mb
+    region: singapore
+    postgresMajorVersion: "16"
+    ipAllowList: []          # no public IPs: only services in this account can connect
+
+services:
+  - type: web
+    name: kushwaha-api
+    runtime: docker
+    region: singapore
+    # "starter" keeps the instance warm. "free" sleeps after 15 minutes idle, which makes
+    # the first booking submission of the morning take ~30 seconds.
+    plan: starter
+    rootDir: backend/spring-api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health/liveness
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: docker
+      # Render hands over one postgres:// URL; DataSourceConfig splits it and adds
+      # sslmode=require for non-local hosts.
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kushwaha-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://kushwahagroup.in,https://admin.kushwahagroup.in
+      - key: DB_POOL_SIZE
+        value: "10"
+      # Filled in the dashboard, never in git. Remove both after the first deploy.
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: BOOTSTRAP_ADMIN_NAME
+        sync: false
