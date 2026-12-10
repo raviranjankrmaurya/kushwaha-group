@@ -25,6 +25,7 @@ pub struct StockMovement {
     /// Always positive; the kind decides the direction.
     pub quantity_grams: i64,
     pub occurred_on: NaiveDate,
+    /// Cost per **tonne** (1000 kg), the way grain is priced in the mandi.
     pub unit_cost: Option<Money>,
 }
 
@@ -68,7 +69,9 @@ pub fn balance(
             MovementKind::In => {
                 quantity += movement.quantity_grams;
                 if let Some(cost) = movement.unit_cost {
-                    value = value + cost.times(movement.quantity_grams as f64 / 1000.0);
+                    // unit_cost is per tonne; quantities are grams. Divide by 1e6, not 1e3,
+                    // or every lot is valued a thousand times too high.
+                    value = value + cost.times(movement.quantity_grams as f64 / 1_000_000.0);
                 }
             }
             MovementKind::Out => {
