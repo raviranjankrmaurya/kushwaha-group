@@ -43,5 +43,6 @@ fn a_division_report_can_be_built_end_to_end() {
     };
 
     let csv = table.to_csv().unwrap();
-    assert!(csv.contains("MACHINERY,₹90,000"), "unexpected csv: {csv}");
+    // ₹90,000 contains a comma, so RFC 4180 requires the field to be quoted.
+    assert!(csv.contains(r#"MACHINERY,"₹90,000""#), "unexpected csv: {csv}");
 }
